@@ -4,14 +4,14 @@
 
 ### Starts a payment transaction.
 
-| Paramters | |
+| Parameters | |
 | --------------- | --------------- |
 | method | **String**: payment method (ie, "Ozow")|
 | amount | **Number**: amount of the transaction |
 | currency | **String**: currency of the transaction (ie, "ZAR") |
 | description | **String**: description of the transaction (optional) |
 
-**Function on Ayoba _microapp.js_ file**:
+**startPayment function on Ayoba _microapp.js_ file**:
 
 ```
 function startPayment() {
@@ -50,8 +50,24 @@ function startPayment() {
 
 `onPaymentStatusChanged(transactionId, status, error)`
 
-| Paramters | |
+| Parameters | |
 | --------------- | --------------- |
 | transactionId | **String**: Id of the transaction|
 | status | **String**: Status of the transaction:   `Pending`  `Success`  `Failure`  `Unknown` |
 | error | **String**: Error message:   `InvalidMicroAppMsidsn`  `InvalidCurrency`  `InvalidPaymentMethod` `MicroAppUserNotMomoEnabledException` `MicroAppPendingPaymentException` `ServerError` |
+
+**onPaymentStatusChanged function on Ayoba _microapp.js_ file**:
+
+```
+function onPaymentStatusChanged(transactionId, status, error) {
+    let res = `Transaction ID:  ${transactionId}  Status:  ${status} Error: ${error} `;
+     document.getElementById("txtPaymentStatusChanged").textContent = res;
+}
+```
+**Show payment status on HTML textarea element:**
+
+```
+<label for="txtPaymentStatusChanged">Payment Status:</label>
+<textarea id="txtPaymentStatusChanged" name="payment_status" rows="4" cols="50">
+</textarea>
+```
