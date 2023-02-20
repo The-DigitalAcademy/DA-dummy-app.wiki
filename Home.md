@@ -46,3 +46,12 @@ function startPayment() {
 ```
 <button type="button"onclick="startPayment()">Start payment</button>
 ```
+# Payment Status Changed
+
+`onPaymentStatusChanged(transactionId, status, error)`
+
+| Paramters | |
+| --------------- | --------------- |
+| transactionId | **String**: Id of the transaction|
+| status | **String**: Status of the transaction:   `Pending`  `Success`  `Failure`  `Unknown` |
+| error | **String**: Error message:   `InvalidMicroAppMsidsn`  `InvalidCurrency`  `InvalidPaymentMethod` `MicroAppUserNotMomoEnabledException` `MicroAppPendingPaymentException` `ServerError` |
