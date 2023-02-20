@@ -1,4 +1,4 @@
-# Start a Payment
+# Start a Payment - Ozow
 `Ayoba.startPayment(method, amount, currency, description)`
 
 
