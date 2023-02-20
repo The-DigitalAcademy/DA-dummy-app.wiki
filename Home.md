@@ -41,3 +41,8 @@ function startPayment() {
 <input type="text" id="description" name="description">
 
 ```
+**Trigger payment function:**
+
+```
+<button type="button"onclick="startPayment()">Start payment</button>
+```
