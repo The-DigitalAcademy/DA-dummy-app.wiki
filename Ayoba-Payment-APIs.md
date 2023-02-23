@@ -7,7 +7,7 @@
 | Parameters | |
 | --------------- | --------------- |
 | method | **String**: payment method (ie, "Ozow")|
-| amount | **Number**: amount of the transaction |
+| amount | **Number**: amount of the transaction (Must be > 0) |
 | currency | **String**: currency of the transaction (ie, "ZAR") |
 | description | **String**: description of the transaction (optional) |
 
@@ -26,18 +26,18 @@ function startPayment() {
 }
 ```
 
-**The payment parameters should be from an input on the HTML file, with matching id to get the element value:**
+**The payment parameters should be from the input on the HTML file, with a matching id to get the element value:**
 ```
-<label for="fname">Payment Method:</label>
+<label for="pm">Payment Method:</label>
 <input type="text" id="pm" name="pm">
 
-<label for="fname">Currency:</label>
+<label for="currency">Currency:</label>
 <input type="text" id="currency" name="currency">
 
-<label for="fname">Amount:</label>
-<input type="text" id="amount" name="amount">
+<label for="amount">Amount:</label>
+<input type="text" id="amount" name="amount" min="1">
 
-<label for="fname">Description:</label>
+<label for="description">Description:</label>
 <input type="text" id="description" name="description">
 
 ```
